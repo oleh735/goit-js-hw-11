@@ -27,8 +27,8 @@ form.addEventListener('submit', event => {
   showLoader();
 
   getImagesByQuery(query)
-    .then(res => {
-      if (res.data.hits.length === 0) {
+    .then(data => {
+      if (data.hits.length === 0) {
         iziToast.error({
           title: 'Error',
           message:
@@ -36,7 +36,7 @@ form.addEventListener('submit', event => {
         });
         return;
       }
-      createGallery(res.data.hits);
+      createGallery(data.hits);
     })
     .catch(error => {
       iziToast.error({
